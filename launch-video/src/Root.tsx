@@ -27,6 +27,7 @@ import { CLI_WEBHOOKS_TOTAL, CliWebhooks } from './cliwebhooks/CliWebhooks';
 import { PAYOUTS_TOTAL, Payouts } from './payouts/Payouts';
 import { MCP_CLAUDE_TOTAL, McpClaude } from './mcpclaude/McpClaude';
 import { TEASER_TOTAL, TeaseCode, TeaseGlimpse, TeasePrice } from './teasers/Teasers';
+import { BRIEFING_TOTAL, Briefing } from './briefing/Briefing';
 import { TOTAL as MCP_TOTAL } from './mcp/grid';
 
 const still = { durationInFrames: 1, fps: 30, width: 1920, height: 1080 };
@@ -47,6 +48,7 @@ export const Root: React.FC = () => (
     <Composition id="StyleSignal" component={FrameSignal} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="StyleRiso" component={FrameRiso} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="McpPixel" component={McpPixel} durationInFrames={MCP_PIXEL_TOTAL} fps={30} width={1920} height={1080} />
+    <Composition id="Briefing" component={Briefing} durationInFrames={BRIEFING_TOTAL} fps={30} width={1080} height={1080} />
     <Composition id="TeaseCode" component={TeaseCode} durationInFrames={TEASER_TOTAL} fps={30} width={1080} height={1080} />
     <Composition id="TeaseGlimpse" component={TeaseGlimpse} durationInFrames={TEASER_TOTAL} fps={30} width={1080} height={1080} />
     <Composition id="TeasePrice" component={TeasePrice} durationInFrames={TEASER_TOTAL} fps={30} width={1080} height={1080} />

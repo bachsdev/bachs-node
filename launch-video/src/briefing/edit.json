@@ -1,0 +1,327 @@
+{
+ "_note": "Timing for \"The briefing\" (src/briefing/edit.json): Bachs announces discount codes as if it were declassifying a state secret. Square, for X. The bed is Mixkit 677 'Epical Drums 02', unedited from 43 s and faded in: its drums empty out by themselves over video 13-15 s (the beat after \"We heard you.\"), the hit at track 58.0 s lands on \"Discount codes are now on Bachs.\" at 15.0 s, and its swell at 66 s lands on the final card.",
+ "fps": 30,
+ "total": 825,
+ "endAt": 692,
+ "line": "For months, you have asked us for one thing.",
+ "notify": 24,
+ "typeFrom": 100,
+ "typed": [
+  100,
+  102,
+  104,
+  106,
+  108,
+  110,
+  112,
+  114,
+  116,
+  118,
+  120,
+  122,
+  124,
+  126,
+  128,
+  130,
+  132,
+  134,
+  136,
+  138,
+  140,
+  142,
+  144,
+  146,
+  148,
+  150,
+  152,
+  154,
+  156,
+  158,
+  160,
+  162,
+  164,
+  166,
+  168,
+  170,
+  172,
+  174,
+  176,
+  178,
+  180,
+  182,
+  184,
+  186
+ ],
+ "bell": 192,
+ "flashes": [
+  216,
+  238,
+  258,
+  276,
+  292,
+  306
+ ],
+ "flashEnd": 319,
+ "heard": 330,
+ "stampHeard": 372,
+ "beat": [
+  405,
+  450
+ ],
+ "reveal": 450,
+ "stampReveal": 478,
+ "exhibits": [
+  520,
+  578,
+  636
+ ],
+ "final": 692,
+ "music": {
+  "id": 677,
+  "start": 43.0,
+  "fade": 1.0,
+  "fadeIn": 2.6,
+  "lufs": -16
+ },
+ "sfx": {
+  "key": {
+   "id": 1372,
+   "peak": -20,
+   "pool": true
+  },
+  "bell": {
+   "id": 1368,
+   "peak": -17
+  },
+  "heart": {
+   "id": 498,
+   "peak": -14
+  },
+  "ping": {
+   "id": 2357,
+   "peak": -16
+  },
+  "whoosh": {
+   "id": 772,
+   "peak": -18
+  },
+  "stamp": {
+   "id": 2182,
+   "peak": -12
+  },
+  "logo": {
+   "id": 2900,
+   "peak": -15
+  }
+ },
+ "events": [
+  {
+   "sfx": "heart",
+   "at": 6
+  },
+  {
+   "sfx": "heart",
+   "at": 40
+  },
+  {
+   "sfx": "ping",
+   "at": 24
+  },
+  {
+   "sfx": "key",
+   "at": 100
+  },
+  {
+   "sfx": "key",
+   "at": 102
+  },
+  {
+   "sfx": "key",
+   "at": 104
+  },
+  {
+   "sfx": "key",
+   "at": 108
+  },
+  {
+   "sfx": "key",
+   "at": 110
+  },
+  {
+   "sfx": "key",
+   "at": 112
+  },
+  {
+   "sfx": "key",
+   "at": 114
+  },
+  {
+   "sfx": "key",
+   "at": 116
+  },
+  {
+   "sfx": "key",
+   "at": 118
+  },
+  {
+   "sfx": "key",
+   "at": 120
+  },
+  {
+   "sfx": "key",
+   "at": 124
+  },
+  {
+   "sfx": "key",
+   "at": 126
+  },
+  {
+   "sfx": "key",
+   "at": 128
+  },
+  {
+   "sfx": "key",
+   "at": 132
+  },
+  {
+   "sfx": "key",
+   "at": 134
+  },
+  {
+   "sfx": "key",
+   "at": 136
+  },
+  {
+   "sfx": "key",
+   "at": 138
+  },
+  {
+   "sfx": "key",
+   "at": 142
+  },
+  {
+   "sfx": "key",
+   "at": 144
+  },
+  {
+   "sfx": "key",
+   "at": 146
+  },
+  {
+   "sfx": "key",
+   "at": 148
+  },
+  {
+   "sfx": "key",
+   "at": 150
+  },
+  {
+   "sfx": "key",
+   "at": 154
+  },
+  {
+   "sfx": "key",
+   "at": 156
+  },
+  {
+   "sfx": "key",
+   "at": 160
+  },
+  {
+   "sfx": "key",
+   "at": 162
+  },
+  {
+   "sfx": "key",
+   "at": 164
+  },
+  {
+   "sfx": "key",
+   "at": 168
+  },
+  {
+   "sfx": "key",
+   "at": 170
+  },
+  {
+   "sfx": "key",
+   "at": 172
+  },
+  {
+   "sfx": "key",
+   "at": 176
+  },
+  {
+   "sfx": "key",
+   "at": 178
+  },
+  {
+   "sfx": "key",
+   "at": 180
+  },
+  {
+   "sfx": "key",
+   "at": 182
+  },
+  {
+   "sfx": "key",
+   "at": 184
+  },
+  {
+   "sfx": "key",
+   "at": 186
+  },
+  {
+   "sfx": "bell",
+   "at": 192
+  },
+  {
+   "sfx": "whoosh",
+   "at": 214
+  },
+  {
+   "sfx": "whoosh",
+   "at": 236
+  },
+  {
+   "sfx": "whoosh",
+   "at": 256
+  },
+  {
+   "sfx": "whoosh",
+   "at": 274
+  },
+  {
+   "sfx": "whoosh",
+   "at": 290
+  },
+  {
+   "sfx": "whoosh",
+   "at": 304
+  },
+  {
+   "sfx": "stamp",
+   "at": 372
+  },
+  {
+   "sfx": "stamp",
+   "at": 478
+  },
+  {
+   "sfx": "whoosh",
+   "at": 518
+  },
+  {
+   "sfx": "whoosh",
+   "at": 576
+  },
+  {
+   "sfx": "whoosh",
+   "at": 634
+  },
+  {
+   "sfx": "logo",
+   "at": 692
+  }
+ ]
+}

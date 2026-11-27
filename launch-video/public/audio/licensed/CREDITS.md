@@ -57,6 +57,8 @@ Mixkit's music licence does not cover TV, radio, CDs, DVDs or video games.
 - Sound effects for MCP in Claude: "Laptop keyboard typing sequence" (2537, cut into single presses), "Game user interface tone" (2570), "Page turn chime" (1106).
 - Music: "Minimal Techno 02" (Mixkit 161), for the three discount teasers, unedited from 21.48 s.
 - Sound effects for the teasers: "Slow typing on a keyboard" (2532, cut into single presses), "Elevator tone" (2863), "Camera shutter click" (1133), "Typing on a laptop keyboard" (2531, cut into single presses).
+- Music: "Epical Drums 02" by Grigoriy Nuzhny (Mixkit 677), for "What a Bachs Friday", unedited from 43 s with a fade-in.
+- Sound effects for "What a Bachs Friday": "Old typewriter typing" (1372, cut into single presses), "Typewriter return bell" (1368), "Deep heartbeat impact" (498), "Bubble pop up alert notification" (2357), "Quick zoom impact" (772), "Wood hard hit" (2182), "Movie logo intro impact" (2900).
 - Sound effects for those two: "Typewriter soft click" (1125), "Paper scroll in an office" (2383), "Confirmation tone" (2867), "Hard laptop keyboard typing" (2538, cut into single presses), "Cool interface click tone" (2568), "Negative tone interface tap" (2569), "Light button" (2580).
 
 ## 3D models

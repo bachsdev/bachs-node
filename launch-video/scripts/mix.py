@@ -6,7 +6,8 @@ start, plus a few effects placed where the edit says something appears on screen
 
 edit.json supplies:
     fps, total                     frame rate and length in frames
-    music: {id, start, fade, lufs} track, where in it the video starts (s), end fade (s), bed loudness
+    music: {id, start, fade, fadeIn, lufs} track, where in it the video starts (s), end fade and
+                                   optional fade-in (s), bed loudness
     sfx: {name: {id, peak, pool?}} effects; peak is the effect's peak in dBFS. pool slices a
                                    recording of many keystrokes into single presses, so typing
                                    doesn't repeat one sample.
@@ -74,6 +75,9 @@ bed = track[int(m["start"] * SR):][:n]
 bed = np.pad(bed, ((0, n - len(bed)), (0, 0)))
 fade = int(m.get("fade", 1.5) * SR)
 bed[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 2
+if m.get("fadeIn"):
+    fin = int(m["fadeIn"] * SR)
+    bed[:fin] *= np.linspace(0, 1, fin)[:, None] ** 2
 i, _ = lufs(bed)
 mix = bed * 10 ** ((m.get("lufs", -20) - i) / 20)
 
