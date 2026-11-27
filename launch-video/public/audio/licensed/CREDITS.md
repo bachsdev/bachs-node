@@ -55,6 +55,8 @@ Mixkit's music licence does not cover TV, radio, CDs, DVDs or video games.
 - Sound effects for Global Payouts: "Interface device click" (2577), "Modern click box check" (1120), "Interface option select" (2573), "Page forward single chime" (1107).
 - Music: "Ambient" by Arulo (Mixkit 251), for the Bachs MCP in Claude video, unedited from 42.3 s.
 - Sound effects for MCP in Claude: "Laptop keyboard typing sequence" (2537, cut into single presses), "Game user interface tone" (2570), "Page turn chime" (1106).
+- Music: "Minimal Techno 02" (Mixkit 161), for the three discount teasers, unedited from 21.48 s.
+- Sound effects for the teasers: "Slow typing on a keyboard" (2532, cut into single presses), "Elevator tone" (2863), "Camera shutter click" (1133), "Typing on a laptop keyboard" (2531, cut into single presses).
 - Sound effects for those two: "Typewriter soft click" (1125), "Paper scroll in an office" (2383), "Confirmation tone" (2867), "Hard laptop keyboard typing" (2538, cut into single presses), "Cool interface click tone" (2568), "Negative tone interface tap" (2569), "Light button" (2580).
 
 ## 3D models

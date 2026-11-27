@@ -1,0 +1,73 @@
+{
+ "fps": 30,
+ "total": 360,
+ "endAt": 252,
+ "music": {
+  "id": 161,
+  "start": 21.48,
+  "fade": 1.2,
+  "lufs": -18
+ },
+ "_note": "Discount teaser, square. Bed: Mixkit 161 'Minimal Techno 02', unedited from 21.48 s; the kick returns on the end card.",
+ "letters": [
+  36,
+  44,
+  52,
+  60,
+  68,
+  76,
+  84,
+  92
+ ],
+ "check": 104,
+ "line": 132,
+ "sfx": {
+  "key": {
+   "id": 2532,
+   "peak": -24,
+   "pool": true
+  },
+  "check": {
+   "id": 2863,
+   "peak": -22
+  }
+ },
+ "events": [
+  {
+   "sfx": "key",
+   "at": 36
+  },
+  {
+   "sfx": "key",
+   "at": 44
+  },
+  {
+   "sfx": "key",
+   "at": 52
+  },
+  {
+   "sfx": "key",
+   "at": 60
+  },
+  {
+   "sfx": "key",
+   "at": 68
+  },
+  {
+   "sfx": "key",
+   "at": 76
+  },
+  {
+   "sfx": "key",
+   "at": 84
+  },
+  {
+   "sfx": "key",
+   "at": 92
+  },
+  {
+   "sfx": "check",
+   "at": 104
+  }
+ ]
+}
