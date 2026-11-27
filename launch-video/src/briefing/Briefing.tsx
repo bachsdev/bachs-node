@@ -61,12 +61,13 @@ const Hud: React.FC = () => {
   );
 };
 
-const Stamp: React.FC<{ at: number; text: string; x: number; y: number; rot: number }> = ({ at, text, x, y, rot }) => {
+// Stamps sit straight, centred on the point given, so they always land fully in frame.
+const Stamp: React.FC<{ at: number; text: string; x: number; y: number }> = ({ at, text, x, y }) => {
   const f = useCurrentFrame();
   if (f < at) return null;
   const t = k(f, at, at + 5, Easing.bezier(0.6, 0, 1, 1));
   return (
-    <div style={{ position: 'absolute', left: x, top: y, transform: `translate(-50%, -50%) rotate(${rot}deg) scale(${1.7 - 0.7 * t})`, opacity: Math.min(1, t * 1.6) * 0.92, border: `6px solid ${RED}`, borderRadius: 10, padding: '8px 22px', fontFamily: fonts.mono, fontWeight: 700, fontSize: 40, letterSpacing: '0.14em', color: RED, whiteSpace: 'nowrap' }}>
+    <div style={{ position: 'absolute', left: x, top: y, transform: `translate(-50%, -50%) scale(${1.7 - 0.7 * t})`, opacity: Math.min(1, t * 1.6) * 0.92, border: `6px solid ${RED}`, borderRadius: 10, padding: '8px 22px', fontFamily: fonts.mono, fontWeight: 700, fontSize: 40, letterSpacing: '0.14em', color: RED, whiteSpace: 'nowrap' }}>
       {text}
     </div>
   );
@@ -127,12 +128,9 @@ const Flashes: React.FC = () => {
   const at = e.flashes[i];
   const r = REQUESTS[i];
   const t = k(f, at, at + 4, OUT);
-  const rot = (random(`r${i}`) - 0.5) * 7;
-  const dx = (random(`x${i}`) - 0.5) * 160;
-  const dy = (random(`y${i}`) - 0.5) * 120;
   return (
     <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ transform: `translate(${dx}px, ${dy}px) rotate(${rot}deg) scale(${1.12 - 0.12 * t})`, opacity: t, width: 760, background: '#f4f4f6', borderRadius: 20, padding: '26px 30px', fontFamily: fonts.sans, color: '#141418', boxShadow: '0 30px 90px rgba(0,0,0,0.7)', position: 'relative' }}>
+      <div style={{ transform: `scale(${1.12 - 0.12 * t})`, opacity: t, width: 760, background: '#f4f4f6', borderRadius: 20, padding: '26px 30px', fontFamily: fonts.sans, color: '#141418', boxShadow: '0 30px 90px rgba(0,0,0,0.7)', position: 'relative' }}>
         {r.kind === 'email' ? (
           <>
             <div style={{ fontSize: 22, color: '#6b6b75' }}>
@@ -150,8 +148,8 @@ const Flashes: React.FC = () => {
             <div style={{ marginTop: 18, display: 'inline-block', background: '#3672ea', color: '#fff', borderRadius: 22, padding: '16px 24px', fontSize: 44, fontWeight: 500 }}>{r.text}</div>
           </>
         )}
-        <div style={{ position: 'absolute', right: 190, bottom: 6 }}>
-          <Stamp at={at + 3} text="REQUEST LOGGED" x={0} y={0} rot={-9} />
+        <div style={{ position: 'absolute', left: '50%', bottom: -66 }}>
+          <Stamp at={at + 3} text="REQUEST LOGGED" x={0} y={0} />
         </div>
       </div>
     </AbsoluteFill>
@@ -167,8 +165,8 @@ const Statement: React.FC<{ from: number; to: number; children: React.ReactNode;
     <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', opacity: (1 - out) * t }}>
       <div style={{ position: 'relative', textAlign: 'center', fontFamily: fonts.sans, color: '#fff', transform: `scale(${1.04 - 0.04 * k(f, from, to, Easing.linear)})` }}>
         {children}
-        <div style={{ position: 'absolute', right: -30, bottom: -70 }}>
-          <Stamp at={stampAt} text={stamp} x={0} y={0} rot={-8} />
+        <div style={{ position: 'absolute', left: '50%', bottom: -96 }}>
+          <Stamp at={stampAt} text={stamp} x={0} y={0} />
         </div>
       </div>
     </AbsoluteFill>
@@ -267,12 +265,11 @@ const Exhibits: React.FC = () => {
   if (i < 0 || f >= e.final - 6) return null;
   const at = e.exhibits[i];
   const t = k(f, at, at + 8, OUT);
-  const rot = [-2.2, 1.6, -1.4][i];
   return (
     <AbsoluteFill>
       <div style={{ position: 'absolute', left: 44, top: 100, fontFamily: fonts.mono, fontSize: 24, letterSpacing: '0.1em', color: RED, opacity: t }}>EXHIBIT {EXHIBITS[i]}</div>
       <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ transform: `rotate(${rot}deg) scale(${1.08 - 0.08 * t + 0.02 * k(f, at, at + 58, Easing.linear)})`, opacity: t, background: '#fff', borderRadius: 18, padding: '36px 40px', fontFamily: fonts.sans, color: ui.ink, boxShadow: '0 40px 100px rgba(0,0,0,0.75)' }}>
+        <div style={{ transform: `scale(${1.08 - 0.08 * t + 0.02 * k(f, at, at + 58, Easing.linear)})`, opacity: t, background: '#fff', borderRadius: 18, padding: '36px 40px', fontFamily: fonts.sans, color: ui.ink, boxShadow: '0 40px 100px rgba(0,0,0,0.75)' }}>
           {i === 0 && <ExhibitCreate />}
           {i === 1 && <ExhibitCheckout at={at} />}
           {i === 2 && <ExhibitCodes />}
