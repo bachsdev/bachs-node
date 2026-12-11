@@ -5,6 +5,7 @@ import { Payments } from './resources/payments.js';
 import { Subscriptions } from './resources/subscriptions.js';
 import { CustomerPortal } from './resources/customer-portal.js';
 import { Balances } from './resources/balances.js';
+import { BalanceSettings } from './resources/balance-settings.js';
 import { Banks } from './resources/banks.js';
 import { PayoutDestinations } from './resources/payout-destinations.js';
 import { PayoutQuotes } from './resources/payout-quotes.js';
@@ -19,6 +20,7 @@ export class Bachs {
   readonly subscriptions: Subscriptions;
   readonly customerPortal: CustomerPortal;
   readonly balances: Balances;
+  readonly balanceSettings: BalanceSettings;
   readonly banks: Banks;
   readonly payoutDestinations: PayoutDestinations;
   readonly payoutQuotes: PayoutQuotes;
@@ -35,6 +37,7 @@ export class Bachs {
     this.subscriptions = new Subscriptions(transport);
     this.customerPortal = new CustomerPortal(transport);
     this.balances = new Balances(transport);
+    this.balanceSettings = new BalanceSettings(transport);
     this.banks = new Banks(transport);
     this.payoutDestinations = new PayoutDestinations(transport);
     this.payoutQuotes = new PayoutQuotes(transport);

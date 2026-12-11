@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `balanceSettings.get` and `balanceSettings.update` read and change payout schedules and low balance alerts by currency (`GET` and `POST /v1/balance_settings`). A currency left out of an update keeps its value, and `null` for a currency turns its alert off.
+
 ## 2.0.0
 
 The first release under the shared SDK foundations. One breaking change: the HTTP status code on errors is named `statusCode`.

@@ -13,6 +13,9 @@ void bachs.checkoutSessions.create(cart);
 void bachs.checkoutSessions.create(raw);
 void bachs.subscriptions.cancel('sub_synthetic', { cancel_at_period_end: true });
 void bachs.payouts.create(same);
+void bachs.balanceSettings.update({ low_balance_alert_by_currency: { NGN: { threshold: '50000.00' }, USD: null } });
+// @ts-expect-error An alert amount is a decimal string.
+void bachs.balanceSettings.update({ low_balance_alert_by_currency: { NGN: { threshold: 50000 } } });
 void bachs.payouts.create(cross);
 void webhooks.constructEvent('{}', {}, 'synthetic');
 // @ts-expect-error Checkout modes are mutually exclusive.

@@ -73,6 +73,18 @@ test('38 — balances/bank lookup keep decimal strings, codes and unresolved-acc
   const result = await sdk.banks.resolveAccount({ account_number: '0000000000', bank_code: '001', country: 'NG' });
   assert.equal(result.resolved, false); assert.equal(result.account_name, null); assert.equal(calls[1].url.pathname, '/v1/reference/banks'); assert.equal(calls[2].method, 'POST'); assert.equal(calls[2].url.pathname, '/v1/misc/bank-accounts/resolve'); assert.equal(calls[2].body.account_number, '0000000000');
 });
+test('38b — balance settings read both maps, send only what is given, and accept null to turn an alert off', async t => {
+  const settings = { schedule_by_currency: {}, low_balance_alert_by_currency: { NGN: { threshold: '50000.00' } } };
+  const { sdk, calls } = harness(t, [settings, settings, { schedule_by_currency: {} }]);
+  assert.deepEqual(await sdk.balanceSettings.get(), settings);
+  assert.equal(calls[0].method, 'GET'); assert.equal(calls[0].url.pathname, '/v1/balance_settings');
+  await sdk.balanceSettings.update({ low_balance_alert_by_currency: { NGN: { threshold: '50000.00' } } });
+  assert.equal(calls[1].method, 'POST'); assert.equal(calls[1].url.pathname, '/v1/balance_settings');
+  assert.deepEqual(calls[1].body, { low_balance_alert_by_currency: { NGN: { threshold: '50000.00' } } });
+  const off = await sdk.balanceSettings.update({ low_balance_alert_by_currency: { NGN: null } });
+  assert.deepEqual(calls[2].body, { low_balance_alert_by_currency: { NGN: null } });
+  assert.equal(off.low_balance_alert_by_currency, undefined);
+});
 test('39 — destination review/usability come from Bachs and list envelope is preserved', async t => {
   const approved = { ...destination, status: 'approved', is_usable: true };
   const { sdk, calls } = harness(t, [destination, approved, { destinations: [approved], total: 1, limit: 20, offset: 0 }]);

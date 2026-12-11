@@ -42,13 +42,14 @@ Configure the SDK on your backend; keep the secret key out of frontend code. Con
 | `subscriptions` | `get`, `list`, `cancel` | Customer subscription lookup and immediate/period-end cancellation |
 | `customerPortal` | `createSession(customerId)` | A short-lived hosted billing URL for an authorized customer |
 | `balances` | `get` | Balance buckets in their own currencies |
+| `balanceSettings` | `get`, `update` | Payout schedules and low balance alerts, by currency |
 | `banks` | `list`, `resolveAccount` | Bank codes and account-name lookup |
 | `payoutDestinations` | `create`, `get`, `list` | Destination records and provider review/usability state |
 | `payoutQuotes` | `create` | Cross-currency source/recipient amounts and quote expiry |
 | `payouts` | `create`, `get`, `list` | Own-balance payout request, status and history |
 | `webhooks` | `constructEvent` | Verify raw signed bytes and return the event envelope |
 
-Creation uses `(input, options?)`, retrieval uses `(id, options?)`, and listing uses `(filters?, options?)`. `subscriptions.cancel` uses `(id, input?, options?)`; `customerPortal.createSession` uses `(customerId, options?)`. `balances.get` has only options.
+Creation uses `(input, options?)`, retrieval uses `(id, options?)`, and listing uses `(filters?, options?)`. `subscriptions.cancel` uses `(id, input?, options?)`; `customerPortal.createSession` uses `(customerId, options?)`. `balances.get` and `balanceSettings.get` have only options; `balanceSettings.update` uses `(input, options?)`.
 
 `list` returns one page. `listAll(filters?, options?)` on `products`, `payments`, `subscriptions`, `payoutDestinations` and `payouts` is an async iterator over every item, fetching each page only when it is reached and following cursor or offset paging as each resource needs:
 
