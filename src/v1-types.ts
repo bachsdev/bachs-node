@@ -150,6 +150,30 @@ export interface CancelSubscriptionRequest { cancel_at_period_end?: boolean; rea
 export interface PortalSessionResponse { [key: string]: unknown; id: string; url: string }
 export interface Balance { [key: string]: unknown; currency: string; available_balance: string; pending_balance: string; held_for_disputes?: string }
 export interface BalancesResponse { [key: string]: unknown; account_id: string; balances: Balance[]; total_balance_usd: string; pending_settlements_by_day?: Record<string, unknown>[] }
+export interface PayoutScheduleInput {
+  interval: 'manual' | 'instant' | 'daily' | 'weekly' | 'monthly';
+  weekly_payout_days?: string[];
+  monthly_payout_days?: number[];
+  anchor_hour_utc?: number;
+  payout_currency?: string;
+  /** A decimal string. A run below this amount is skipped. */
+  minimum_amount?: string;
+}
+export interface PayoutScheduleResponse { [key: string]: unknown; currency: string; payout_currency: string; interval: string; weekly_payout_days?: string[] | null; monthly_payout_days?: number[] | null; anchor_hour_utc?: number | null; minimum_amount?: string | null; next_run_at?: string | null; last_run_at?: string | null; last_withdrawal_id?: string | null; disabled_reason?: string | null }
+export interface LowBalanceAlertInput {
+  /** A decimal string above zero, with no more decimal places than the currency allows. */
+  threshold: string;
+}
+export interface LowBalanceAlertResponse { [key: string]: unknown; threshold: string }
+/**
+ * Both maps are keyed by currency. A currency left out keeps what it has. A schedule replaces that currency's
+ * schedule in full. `null` for a currency turns its low balance alert off.
+ */
+export interface UpdateBalanceSettingsRequest {
+  schedule_by_currency?: Record<string, PayoutScheduleInput>;
+  low_balance_alert_by_currency?: Record<string, LowBalanceAlertInput | null>;
+}
+export interface BalanceSettingsResponse { [key: string]: unknown; schedule_by_currency: Record<string, PayoutScheduleResponse>; low_balance_alert_by_currency?: Record<string, LowBalanceAlertResponse> }
 export interface Bank { [key: string]: unknown; name: string; code: string }
 export interface BankListResponse { [key: string]: unknown; country: string; banks: Bank[] }
 export interface ResolveBankAccountRequest { account_number: string; bank_code: string; country?: string | null }

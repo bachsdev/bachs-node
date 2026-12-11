@@ -1,5 +1,5 @@
 import type { PaginationResponse, SubscriptionCadence } from './types.js';
-import type { Balance, BalancesResponse, Bank, BankListResponse, CheckoutIdentity, CheckoutSessionCreated, CheckoutSessionResponse, PaymentResponse, PaymentListItem, PaymentPagination, PaymentListResponse, SubscriptionCustomer, SubscriptionItem, SubscriptionResponse, SubscriptionListResponse, PortalSessionResponse, ResolveBankAccountResponse, PayoutDestinationResponse, PayoutDestinationListResponse, PayoutQuoteResponse, PayoutResponse, PayoutListResponse } from './v1-types.js';
+import type { Balance, BalancesResponse, BalanceSettingsResponse, LowBalanceAlertResponse, PayoutScheduleResponse, Bank, BankListResponse, CheckoutIdentity, CheckoutSessionCreated, CheckoutSessionResponse, PaymentResponse, PaymentListItem, PaymentPagination, PaymentListResponse, SubscriptionCustomer, SubscriptionItem, SubscriptionResponse, SubscriptionListResponse, PortalSessionResponse, ResolveBankAccountResponse, PayoutDestinationResponse, PayoutDestinationListResponse, PayoutQuoteResponse, PayoutResponse, PayoutListResponse } from './v1-types.js';
 
 export function record(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -40,6 +40,16 @@ function subscription(value: unknown): value is SubscriptionResponse {
     && optional(value, 'cancel_at_period_end', bool) && optional(value, 'items', v => Array.isArray(v) && v.every(subscriptionItem)) && optional(value, 'metadata', record);
 }
 function balance(value: unknown): value is Balance { return record(value) && strings(value, ['currency', 'available_balance', 'pending_balance'], ['held_for_disputes']); }
+function scheduleEntry(value: unknown): value is PayoutScheduleResponse {
+  return record(value) && strings(value, ['currency', 'payout_currency', 'interval'], [], ['minimum_amount', 'next_run_at', 'last_run_at', 'last_withdrawal_id', 'disabled_reason'])
+    && optional(value, 'weekly_payout_days', v => v === null || (Array.isArray(v) && v.every(str))) && optional(value, 'monthly_payout_days', v => v === null || (Array.isArray(v) && v.every(num)))
+    && optional(value, 'anchor_hour_utc', v => v === null || num(v));
+}
+function alertEntry(value: unknown): value is LowBalanceAlertResponse { return record(value) && strings(value, ['threshold']); }
+function mapOf(check: (v: unknown) => boolean) { return (v: unknown) => record(v) && Object.values(v).every(check); }
+function balanceSettings(v: unknown): v is BalanceSettingsResponse {
+  return record(v) && mapOf(scheduleEntry)(v.schedule_by_currency) && optional(v, 'low_balance_alert_by_currency', mapOf(alertEntry));
+}
 function bank(value: unknown): value is Bank { return record(value) && strings(value, ['name', 'code']); }
 function destination(value: unknown): value is PayoutDestinationResponse {
   return record(value) && strings(value, ['id', 'name', 'type', 'currency', 'status'], [], ['status_reason', 'account_number', 'account_name', 'bank_code', 'bank_name', 'phone_number', 'mobile_provider', 'wallet_address', 'network', 'reviewed_at', 'created_at', 'updated_at'])
@@ -74,6 +84,7 @@ export const decodeSubscription = (v: unknown) => decode(v, subscription, 'subsc
 export const decodeSubscriptions = (v: unknown) => decode(v, subscriptions, 'subscription list');
 export const decodePortal = (v: unknown) => decode(v, portal, 'portal session');
 export const decodeBalances = (v: unknown) => decode(v, balances, 'balances');
+export const decodeBalanceSettings = (v: unknown) => decode(v, balanceSettings, 'balance settings');
 export const decodeBanks = (v: unknown) => decode(v, banks, 'banks');
 export const decodeResolvedAccount = (v: unknown) => decode(v, resolvedAccount, 'bank account resolution');
 export const decodeDestination = (v: unknown) => decode(v, destination, 'payout destination');
