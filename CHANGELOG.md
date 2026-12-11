@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.1.0
 
 - `balanceSettings.get` and `balanceSettings.update` read and change payout schedules and low balance alerts by currency (`GET` and `POST /v1/balance_settings`). A currency left out of an update keeps its value, and `null` for a currency turns its alert off.
 
